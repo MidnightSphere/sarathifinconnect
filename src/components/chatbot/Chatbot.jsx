@@ -11,6 +11,95 @@ import "./Chatbot.css";
 const MAX_MESSAGES = 8;
 const MAX_MESSAGE_LENGTH = 1200;
 
+function formatInlineMarkdown(text) {
+  const markerPattern = /(\*\*[^*\n]+\*\*|__[^_\n]+__|\*[^*\n]+\*|_[^_\n]+_)/g;
+  return text.split(markerPattern).map((part, index) => {
+    if (/^\*\*.+\*\*$/.test(part)) {
+      return <strong key={index}>{part.slice(2, -2)}</strong>;
+    }
+    if (/^__.+__$/.test(part)) {
+      return <strong key={index}>{part.slice(2, -2)}</strong>;
+    }
+    if (/^\*.+\*$/.test(part)) {
+      return <em key={index}>{part.slice(1, -1)}</em>;
+    }
+    if (/^_.+_$/.test(part)) {
+      return <em key={index}>{part.slice(1, -1)}</em>;
+    }
+    return part;
+  });
+}
+
+function FormattedAssistantMessage({ content }) {
+  const blocks = [];
+  let paragraphLines = [];
+  let list = null;
+
+  const flushParagraph = () => {
+    if (paragraphLines.length) {
+      blocks.push({ type: "paragraph", lines: paragraphLines });
+      paragraphLines = [];
+    }
+  };
+
+  const flushList = () => {
+    if (list) {
+      blocks.push(list);
+      list = null;
+    }
+  };
+
+  for (const line of content.split(/\r?\n/)) {
+    if (!line.trim()) {
+      flushParagraph();
+      flushList();
+      continue;
+    }
+
+    const unordered = line.match(/^\s*[*+-]\s+(.+)$/);
+    const ordered = line.match(/^\s*\d+[.)]\s+(.+)$/);
+    if (unordered || ordered) {
+      flushParagraph();
+      const type = unordered ? "ul" : "ol";
+      if (!list || list.type !== type) {
+        flushList();
+        list = { type, items: [] };
+      }
+      list.items.push(unordered?.[1] ?? ordered[1]);
+      continue;
+    }
+
+    flushList();
+    paragraphLines.push(line);
+  }
+  flushParagraph();
+  flushList();
+
+  return blocks.map((block, blockIndex) => {
+    if (block.type === "paragraph") {
+      return (
+        <p key={`paragraph-${blockIndex}`}>
+          {block.lines.map((line, lineIndex) => (
+            <span key={lineIndex}>
+              {lineIndex > 0 && <br />}
+              {formatInlineMarkdown(line)}
+            </span>
+          ))}
+        </p>
+      );
+    }
+
+    const List = block.type;
+    return (
+      <List key={`${block.type}-${blockIndex}`}>
+        {block.items.map((item, itemIndex) => (
+          <li key={itemIndex}>{formatInlineMarkdown(item)}</li>
+        ))}
+      </List>
+    );
+  });
+}
+
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([]);
@@ -164,7 +253,11 @@ export default function Chatbot() {
                 className={`chatbot__message chatbot__message--${message.role}`}
                 key={`${message.role}-${index}`}
               >
-                {message.content}
+                {message.role === "assistant" ? (
+                  <FormattedAssistantMessage content={message.content} />
+                ) : (
+                  message.content
+                )}
               </div>
             ))}
             {isSending && (

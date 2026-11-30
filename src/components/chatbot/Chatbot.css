@@ -27,6 +27,24 @@
     transform 160ms ease;
 }
 
+@media (max-width: 1023px) {
+  body:has(.mobile-apply-bar) .chatbot {
+    bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+
+  body:has(.mobile-apply-bar) .chatbot__panel {
+    height: min(
+      34rem,
+      calc(
+        var(--chatbot-visible-height, 100dvh) -
+          max(1rem, env(safe-area-inset-top)) -
+          max(1rem, env(safe-area-inset-bottom)) -
+          5rem
+      )
+    );
+  }
+}
+
 .chatbot__launcher:hover {
   transform: translateY(-2px);
   background: var(--color-brand-navy-deep);
@@ -129,6 +147,21 @@
   line-height: 1.55;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
+}
+
+.chatbot__message p,
+.chatbot__message ul,
+.chatbot__message ol {
+  margin: 0;
+}
+
+.chatbot__message ul,
+.chatbot__message ol {
+  padding-left: 1.25rem;
+}
+
+.chatbot__message li + li {
+  margin-top: 0.25rem;
 }
 
 .chatbot__message--assistant {

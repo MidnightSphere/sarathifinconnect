@@ -24,7 +24,7 @@ function scrollToApply() {
 
 function MobileApplyBar() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-brand-navy/10 bg-white/95 px-4 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(11,31,77,0.08)] backdrop-blur lg:hidden">
+    <div className="mobile-apply-bar fixed inset-x-0 bottom-0 z-40 border-t border-brand-navy/10 bg-white/95 px-4 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(11,31,77,0.08)] backdrop-blur lg:hidden">
       <button type="button" onClick={scrollToApply} className="mx-auto inline-flex min-h-12 w-full max-w-lg items-center justify-center rounded-full bg-brand-navy px-6 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold">Apply now</button>
     </div>
   );

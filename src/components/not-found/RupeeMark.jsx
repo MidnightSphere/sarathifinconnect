@@ -320,10 +320,11 @@ export default function RupeeMark({
     animationRef.current = requestAnimationFrame(tick);
   };
 
-  const onStageDown = (event) => {
-    if (event.target.closest("[data-resize-handle], [data-anchor]") || event.button > 0) return;
+  const beginMoveGesture = (event) => {
+    if (event.button > 0 && event.pointerType === "mouse") return;
     const wrapper = playAreaRef.current;
     if (!wrapper) return;
+    event.preventDefault();
     const pointer = localPointer(wrapper, event.clientX, event.clientY);
     const size = getStageSize();
     const current = transformRef.current;
@@ -340,6 +341,11 @@ export default function RupeeMark({
     setActive(true);
   };
 
+  const onStageDown = (event) => {
+    if (event.target.closest("[data-resize-handle], [data-anchor]")) return;
+    beginMoveGesture(event);
+  };
+
   const onDotDown = (event, pathIndex, pointIndex) => {
     event.stopPropagation();
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -350,8 +356,18 @@ export default function RupeeMark({
 
   const onHandleDown = (event, handle) => {
     event.stopPropagation();
+    if (compact && event.pointerType !== "mouse") {
+      const bounds = event.currentTarget.getBoundingClientRect();
+      const centerX = bounds.left + bounds.width / 2;
+      const centerY = bounds.top + bounds.height / 2;
+      if (Math.hypot(event.clientX - centerX, event.clientY - centerY) > 12) {
+        beginMoveGesture(event);
+        return;
+      }
+    }
     const wrapper = playAreaRef.current;
     if (!wrapper) return;
+    event.preventDefault();
     event.currentTarget.setPointerCapture(event.pointerId);
     const pointer = localPointer(wrapper, event.clientX, event.clientY);
     const current = transformRef.current;
@@ -382,6 +398,7 @@ export default function RupeeMark({
     const gesture = gestureRef.current;
     const wrapper = playAreaRef.current;
     if (!gesture || !wrapper) return;
+    event.preventDefault();
     hasInteractedRef.current = true;
     if (gesture.type === "dot") {
       const matrix = svgRef.current?.getScreenCTM();

@@ -9,6 +9,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import ScrollStack, { ScrollStackItem } from "./ServicesScrollStack.jsx";
 import { loanServices } from "../../data/loan-services-data.js";
+import { loanServiceImages } from "../../data/loan-service-images.js";
 import useBlobNavigate from "../transitions/useBlobNavigate";
 
 const SERVICE_CARD_COLORS = [
@@ -90,14 +91,20 @@ const imageByService = {
 };
 
 const serviceOrder = [
+  "solar-project-finance",
   "home-loan",
+  "loan-against-property",
+  "sme-msme-loan",
   "car-loan",
-  "personal-loan",
-  "business-loan",
 ];
 
 const serviceCards = serviceOrder.map((id, index) => {
   const service = loanServices.find((item) => item.id === id);
+  const image = imageByService[id] || {
+    src: loanServiceImages[id],
+    alt: `${service.name} finance`,
+    imagePosition: "center",
+  };
   return {
     id: service.id,
     number: String(index + 1).padStart(2, "0"),
@@ -111,9 +118,9 @@ const serviceCards = serviceOrder.map((id, index) => {
         value: service.tenure.replaceAll("â€“", "–"),
       },
     ],
-    image: imageByService[id],
+    image,
     href: `/services/${service.id}`,
-    ...SERVICE_CARD_COLORS[index],
+    ...SERVICE_CARD_COLORS[index % SERVICE_CARD_COLORS.length],
     imageFirst: index % 2 === 0,
   };
 });
