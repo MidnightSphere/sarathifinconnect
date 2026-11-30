@@ -1,9 +1,14 @@
-import { contactInfo, officeHours } from "./contact.js";
+import { contactInfo, officeHours, socialLinks } from "./contact.js";
 
 export const chatbotKnowledge = {
   company: {
     name: "Sarathi FinConnect Advisory LLP",
-    ownerANDFounder: "Sarathi FinConnect Advisory LLP is owned and operated by Hitesh Makwana.",
+    founder: {
+      name: "Hitesh D. Makwana",
+      role: "Founder and Designated Partner",
+      about:
+        "The About Us page says Hitesh has a background in banking and finance and has worked on home loans, loans against property, personal loans, business loans, and MSME finance. It describes leadership roles at housing finance companies across sales, credit assessment, and branch management, and states that he holds an MBA in Finance, Banking, and Insurance. The page distinguishes his prior professional experience from Sarathi FinConnect's operating history.",
+    },
     description:
       "Sarathi FinConnect is a loan consultancy and financial advisory firm based in Bhavnagar, Gujarat. It helps individuals, professionals, entrepreneurs and businesses explore suitable financing options, prepare applications and coordinate with banks and financial institutions. It is an advisory firm, not a direct lender.",
     role:
@@ -15,7 +20,8 @@ export const chatbotKnowledge = {
     ],
     availableLanguages: ["English", "Hindi", "Gujarati"],
     website: "https://sarathifinconnect.com/",
-    websiteDevelopment: "The website was developed by company Midnightsphere. Fouders of midnighhtsphere are Bhavik vavadiya, Krunal rathod and Arman Mahetar. company website is https://midnightsphere.me/",
+    socialLinks,
+    websiteDevelopers: ["Krunal Rathod", "Arman Mahetar", "Bhavik Vavadiya"],
   },
   contact: {
     phone: contactInfo.phone,
@@ -68,6 +74,19 @@ export const chatbotKnowledge = {
       question: "Which loan services are listed?",
       answer:
         "The services page lists home, car, business, personal, loan against property, loan against securities, gold, machinery, commercial vehicle, home-loan balance transfer, education, SME and MSME, business and equipment finance, working capital, and solar project finance. Availability and terms depend on lender assessment.",
+    },
+    {
+      question: "Who founded Sarathi FinConnect?",
+      answer:
+        "The About Us page identifies Hitesh D. Makwana as the founder and Designated Partner. It describes his banking and finance background, relevant lending work, leadership roles at housing finance companies, and MBA in Finance, Banking, and Insurance.",
+    },
+    {
+      question: "Where can I follow Sarathi FinConnect?",
+      answer: `Follow Sarathi FinConnect on LinkedIn (${socialLinks[0].href}) or Instagram (${socialLinks[1].href}).`,
+    },
+    {
+      question: "Who developed the website?",
+      answer: `The website lists its Website Developers as ${["Krunal Rathod", "Arman Mahetar", "Bhavik Vavadiya"].join(", ")}.`,
     },
   ],
 };

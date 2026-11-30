@@ -1,7 +1,7 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Clock3, Mail, MapPin, Phone } from "lucide-react";
 import Wordmark from "./Wordmark";
-import { contactInfo, officeHours } from "../../data/contact";
+import { contactInfo, officeHours, socialLinks } from "../../data/contact";
 
 const { address, email, phone } = contactInfo;
 const phoneHref = `tel:${phone.replace(/\s/g, "")}`;
@@ -22,6 +22,14 @@ function InstagramIcon({ size = 17 }) {
       <rect x="3" y="3" width="18" height="18" rx="5" />
       <circle cx="12" cy="12" r="4" />
       <circle cx="17.5" cy="6.5" r="0.75" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function LinkedInIcon({ size = 17 }) {
+  return (
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM8.34 18H5.67V9.4h2.67ZM7 8.23a1.55 1.55 0 1 1 0-3.1 1.55 1.55 0 0 1 0 3.1ZM18.34 18h-2.67v-4.18c0-1-.02-2.29-1.4-2.29s-1.62 1.1-1.62 2.22V18H9.98V9.4h2.56v1.18h.04a2.8 2.8 0 0 1 2.52-1.39c2.7 0 3.2 1.78 3.2 4.09Z" />
     </svg>
   );
 }
@@ -110,16 +118,23 @@ export default function Footer() {
                 suitable financing options and prepare applications.
               </p>
               <div className="mt-5 grid justify-items-start gap-2">
-                <a
-                  href="https://www.instagram.com/sarathi_finconnect/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="@sarathi_finconnect (opens in a new tab)"
-                  className="inline-flex min-h-10 max-w-full items-center gap-2.5 rounded-full border border-brand-navy/10 bg-white px-3 text-sm text-brand-navy transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-gold/50 hover:bg-brand-gold/10 hover:text-brand-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
-                >
-                  <InstagramIcon />
-                  <span>@sarathi_finconnect</span>
-                </a>
+                {socialLinks.map(({ label, href }) => {
+                  const Icon = label === "LinkedIn" ? LinkedInIcon : InstagramIcon;
+                  const text = label === "Instagram" ? "@sarathi_finconnect" : label;
+                  return (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${label}: ${href} (opens in a new tab)`}
+                      className="inline-flex min-h-10 max-w-full items-center gap-2.5 rounded-full border border-brand-navy/10 bg-white px-3 text-sm text-brand-navy transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-gold/50 hover:bg-brand-gold/10 hover:text-brand-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+                    >
+                      <Icon size={17} aria-hidden="true" />
+                      <span>{text}</span>
+                    </a>
+                  );
+                })}
                 <a
                   href={`mailto:${email}`}
                   aria-label={email}

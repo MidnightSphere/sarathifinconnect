@@ -9,7 +9,7 @@ export default function LoanDetailHero({ service, onApply }) {
   const imageSrc = loanServiceImages[service.id];
   const Icon = icons[service.icon] ?? Banknote;
   return (
-    <section className="bg-[radial-gradient(ellipse_at_76%_42%,rgba(198,146,20,0.08),transparent_34%),linear-gradient(115deg,#f7f8fa_0%,#fff_52%,#f8f8f5_100%)] px-4 pb-12 pt-28 sm:px-6 md:pb-16 md:pt-32" aria-labelledby="loan-detail-heading">
+    <section className="bg-[radial-gradient(ellipse_at_76%_42%,rgba(198,146,20,0.08),transparent_34%),linear-gradient(115deg,#f7f8fa_0%,#fff_52%,#f8f8f5_100%)] px-4 pb-12 pt-32 sm:px-6 md:pb-16 md:pt-36" aria-labelledby="loan-detail-heading">
       <nav aria-label="Breadcrumb" className="mx-auto mb-5 max-w-7xl font-space text-xs text-brand-navy/60">
         <ol className="m-0 flex list-none flex-wrap items-center gap-2 p-0">
           <li><Link to="/" className="text-inherit underline-offset-2 hover:underline">Home</Link></li>

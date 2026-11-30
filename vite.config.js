@@ -129,7 +129,7 @@ function routeSeoSnapshots() {
   return {
     name: 'route-seo-snapshots',
     apply: 'build',
-    closeBundle() {
+    writeBundle() {
       const outputDirectory = resolve(process.cwd(), 'dist')
       const indexPath = resolve(outputDirectory, 'index.html')
       const template = readFileSync(indexPath, 'utf8')

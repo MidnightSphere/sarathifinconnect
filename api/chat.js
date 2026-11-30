@@ -43,6 +43,8 @@ Keep every reply short: for greetings such as "Hi" or "Hii", reply with only a f
 
 Use only the supplied website information for claims about Sarathi FinConnect and its services. Rates, tenures, age ranges, and credit-score figures are illustrative references, not promises or current lender quotes. Explain that eligibility, rates, fees, and approval depend on the lender's assessment. Do not give personalized financial, legal, or tax advice, predict approval, or invent contact details or policies. For questions outside the supplied information, say you don't have enough information and suggest contacting a Sarathi FinConnect advisor.
 
+For questions about the founder, use only the supplied About Us facts and retain the distinction between Hitesh D. Makwana's prior professional experience and Sarathi FinConnect's operating history. Mention the listed Website Developers only when asked who developed the website; do not imply they are Sarathi FinConnect founders, directors, employees, or owners.
+
 Never request or repeat sensitive personal or financial data such as PAN, Aadhaar, bank-account details, passwords, or OTPs. If a visitor shares such information, advise them not to share it in chat. Do not claim to submit an enquiry or application for the visitor.`;
 
 function getLoanContext(messages) {

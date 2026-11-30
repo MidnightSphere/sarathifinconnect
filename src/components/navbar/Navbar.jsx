@@ -239,7 +239,7 @@ export default function Navbar() {
           </Link>
           <nav aria-label="Main navigation links" className="hidden md:block">
             <ul className="m-0 flex list-none items-center gap-1 p-0">
-              {navLinks.map((link) => {
+              {navLinks.filter((link) => !link.mobileOnly).map((link) => {
                 const isActive = link.href === "/about"
                   ? isAboutPage
                   : isServicesPage
@@ -314,7 +314,15 @@ export default function Navbar() {
         <MobileMenu
           isOpen={mobileMenuOpen}
           onNavigate={navigateFromMobileMenu}
-          activeHref={isAboutPage ? "/about" : isServicesPage ? "#services" : activeHref}
+          activeHref={
+            location.pathname === "/emi-calculator"
+              ? "/emi-calculator"
+              : isAboutPage
+                ? "/about"
+                : isServicesPage
+                  ? "#services"
+                  : activeHref
+          }
           isHome={isHome}
         />
       </div>

@@ -27,6 +27,18 @@ Sarathi FinConnect is a loan consultancy and financial advisory firm based in Bh
 - [About Sarathi FinConnect](https://sarathifinconnect.com/about)
 - [Contact and support](https://sarathifinconnect.com/support)
 
+## Leadership
+The About Us page identifies Hitesh D. Makwana as Sarathi FinConnect's founder and Designated Partner. It describes his professional background in banking and finance, work involving home loans, loans against property, personal loans, business loans and MSME finance, leadership roles in sales, credit assessment and branch management at housing finance companies, and an MBA in Finance, Banking and Insurance. The About Us page notes that its experience figures refer to Hitesh's prior professional experience, not Sarathi FinConnect's operating history.
+
+## Official social profiles
+- [LinkedIn](https://www.linkedin.com/company/sarathifinconnect/)
+- [Instagram](https://www.instagram.com/sarathi_finconnect/)
+
+## Website developers
+- Krunal Rathod
+- Arman Mahetar
+- Bhavik Vavadiya
+
 ## Contact
 Sarathi FinConnect
 Office No. 415, 4th Floor, Imperial Arc, Waghawadi Road, Opp. Shamaldas College Gate, Bhavnagar, Gujarat 364001, India
