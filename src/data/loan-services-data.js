@@ -11,6 +11,34 @@ const standardFaqs = [
   },
 ];
 
+export const featuredServiceOrder = [
+  "solar-project-finance",
+  "home-loan",
+  "loan-against-property",
+  "sme-msme-loan",
+  "car-loan",
+];
+
+export function sortServicesByFeaturedOrder(services) {
+  const featuredRank = new Map(
+    featuredServiceOrder.map((serviceId, index) => [serviceId, index]),
+  );
+
+  return services
+    .map((service, index) => ({ service, index }))
+    .sort((a, b) => {
+      const rankA = featuredRank.get(a.service.id);
+      const rankB = featuredRank.get(b.service.id);
+      if (rankA !== undefined || rankB !== undefined) {
+        if (rankA === undefined) return 1;
+        if (rankB === undefined) return -1;
+        return rankA - rankB;
+      }
+      return a.index - b.index;
+    })
+    .map(({ service }) => service);
+}
+
 const serviceRecords = [
   {
     id: "home-loan",

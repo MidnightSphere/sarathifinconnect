@@ -8,7 +8,10 @@ import {
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import ScrollStack, { ScrollStackItem } from "./ServicesScrollStack.jsx";
-import { loanServices } from "../../data/loan-services-data.js";
+import {
+  featuredServiceOrder,
+  loanServices,
+} from "../../data/loan-services-data.js";
 import { loanServiceImages } from "../../data/loan-service-images.js";
 import useBlobNavigate from "../transitions/useBlobNavigate";
 
@@ -90,15 +93,7 @@ const imageByService = {
   },
 };
 
-const serviceOrder = [
-  "solar-project-finance",
-  "home-loan",
-  "loan-against-property",
-  "sme-msme-loan",
-  "car-loan",
-];
-
-const serviceCards = serviceOrder.map((id, index) => {
+const serviceCards = featuredServiceOrder.map((id, index) => {
   const service = loanServices.find((item) => item.id === id);
   const image = imageByService[id] || {
     src: loanServiceImages[id],

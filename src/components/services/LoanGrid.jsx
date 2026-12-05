@@ -1,10 +1,14 @@
 import { motion, useReducedMotion } from "motion/react";
-import { loanServices } from "../../data/loan-services-data.js";
+import {
+  loanServices,
+  sortServicesByFeaturedOrder,
+} from "../../data/loan-services-data.js";
 import LoanCard from "./LoanCard";
 import Eyebrow from "./Eyebrow";
 
 export default function LoanGrid() {
   const reducedMotion = useReducedMotion();
+  const orderedServices = sortServicesByFeaturedOrder(loanServices);
   return (
     <section className="bg-[#f8fafc] px-4 py-14 sm:px-6 md:py-20" aria-labelledby="services-title">
       <div id="all-loans" className="mx-auto max-w-7xl scroll-mt-24">
@@ -18,7 +22,7 @@ export default function LoanGrid() {
           </p>
         </header>
         <div className="grid auto-rows-fr grid-cols-1 items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {loanServices.map((service, index) => (
+          {orderedServices.map((service, index) => (
             <motion.div
               key={service.id}
               className="h-full"
