@@ -169,16 +169,22 @@ export default function Journey() {
 
   /* ── Measure container (including padding) so viewBox = pixel dims ── */
   useEffect(() => {
-    if (!containerRef.current) return;
+    const container = containerRef.current;
+    if (!container) return;
     const measure = () => {
-      const { width, height } = containerRef.current.getBoundingClientRect();
+      const { width, height } = container.getBoundingClientRect();
       if (width > 0 && height > 0) {
-        setDims({ w: Math.round(width), h: Math.round(height) });
+        const nextDims = { w: Math.round(width), h: Math.round(height) };
+        setDims((current) =>
+          current.w === nextDims.w && current.h === nextDims.h
+            ? current
+            : nextDims,
+        );
       }
     };
     measure();
     const ro = new ResizeObserver(measure);
-    ro.observe(containerRef.current);
+    ro.observe(container);
     return () => ro.disconnect();
   }, []);
 

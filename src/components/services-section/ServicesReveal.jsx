@@ -109,15 +109,15 @@ const serviceCards = serviceOrder.map((id, index) => {
     id: service.id,
     number: String(index + 1).padStart(2, "0"),
     tag: service.category,
-    title: service.name,
-    description: service.intro,
+    title: service.id === "loan-against-property" ? "Loan Against Property" : service.name,
+    description: service.shortDescription || service.intro,
     stats: [
       { label: "Indicative rate", value: service.rate.replaceAll("â€“", "–") },
       {
         label: "Indicative tenure",
         value: service.tenure.replaceAll("â€“", "–"),
       },
-    ],
+    ].filter((stat) => stat.value),
     image,
     href: `/services/${service.id}`,
     ...SERVICE_CARD_COLORS[index % SERVICE_CARD_COLORS.length],
@@ -192,12 +192,12 @@ function ServiceCard({ card }) {
         </span>
       </div>
 
-      <h3 className="mb-3 text-3xl font-extrabold leading-[1.02] tracking-[-0.04em] sm:text-4xl lg:text-5xl">
+      <h3 className="mb-3 min-h-[2.15em] font-bricolage text-[clamp(1.55rem,3vw,2.35rem)] font-semibold leading-[1.12] tracking-[-0.025em] text-balance">
         {card.title}
         <span style={{ color: card.dotColor }}>.</span>
       </h3>
       <p
-        className={`mb-6 line-clamp-2 max-w-md text-base leading-relaxed opacity-80 lg:text-lg ${isDark ? "text-white" : "text-[#10224d]"}`}
+        className={`mb-6 line-clamp-3 max-w-md text-[0.9375rem] leading-7 opacity-90 sm:text-base ${isDark ? "text-white" : "text-[#10224d]"}`}
       >
         {card.description}
       </p>
