@@ -546,6 +546,8 @@ const suppliedServiceContent = {
     rate: "7.40% to 12%",
     tenure: "Up to 30 years",
     intro: "Buying a new or resale home, building on your own plot, or transferring an existing home loan? Sarathi FinConnect helps you compare lender options, understand your down payment and EMI, and prepare your application.\n\nA home loan helps you finance the purchase or construction of a residential property. If you already have a home loan, you can also explore transferring the outstanding balance to another lender. The lender reviews your income, existing obligations, credit history, and property documents before deciding the loan amount and terms.",
+    heroDescription: "Planning to buy or build your dream home? Explore suitable home loan options with guidance on down payment, EMIs and the application process.",
+    overviewDescription: "A home loan helps you finance the purchase or construction of a residential property. If you already have a home loan, you can also explore transferring the outstanding balance to another lender. The lender reviews your income, existing obligations, credit history, and property documents before deciding the loan amount and terms.",
     shortDescription: "Explore lender options for a new or resale home, construction on your plot, or a home loan balance transfer.",
     summary: "Finance for a home purchase, construction, or balance transfer.",
     highlights: [
@@ -594,6 +596,8 @@ const suppliedServiceContent = {
     rate: "8.50 to 14",
     tenure: "Up to 15 years",
     intro: "Explore funding for business expansion or other lender-approved needs by mortgaging an eligible residential or commercial property. Sarathi FinConnect helps you compare lender options, understand your borrowing capacity, and prepare your application.\n\nSarathi FinConnect Advisory LLP helps property owners, professionals, and businesses explore mortgage-backed loans through banks and other lenders. We assist with assessing the funding requirement, preparing income and property documents, and coordinating with the lender through sanction and disbursement.\n\nA Loan Against Property is a secured loan where an eligible property you already own is mortgaged to the lender. You retain ownership while the property serves as security. The lender assesses both the property and your ability to repay before deciding how much to lend.",
+    heroDescription: "Explore funding for business expansion or other lender-approved needs using an eligible residential or commercial property as security.",
+    overviewDescription: "Sarathi FinConnect Advisory LLP helps property owners, professionals, and businesses explore mortgage-backed loans through banks and other lenders. We assist with assessing the funding requirement, preparing income and property documents, and coordinating with the lender through sanction and disbursement.\n\nA Loan Against Property is a secured loan where an eligible property you already own is mortgaged to the lender. You retain ownership while the property serves as security. The lender assesses both the property and your ability to repay before deciding how much to lend.",
     shortDescription: "Explore mortgage-backed funding for business expansion or other lender-approved needs using eligible residential or commercial property.",
     summary: "Funding against eligible residential or commercial property.",
     highlights: [
@@ -640,6 +644,8 @@ const suppliedServiceContent = {
     rate: "",
     tenure: "",
     intro: "Get assistance with cash credit, overdraft, and term loans for working capital, machinery purchase, and business expansion. We also help eligible micro and small enterprises explore finance under CGTMSE through participating lenders.\n\nSarathi FinConnect Advisory LLP helps manufacturers, traders, and service businesses assess their funding requirements, prepare loan proposals, and coordinate with banks and other lenders from application through disbursement.\n\nSME and MSME finance helps businesses cover operating expenses and invest in growth. A working capital facility can support recurring needs such as stock purchases and the gap between billing customers and collecting payments. A term loan can fund a specific investment such as machinery or factory expansion.",
+    heroDescription: "Explore working capital or term loan support for operations, machinery, and expansion, including eligible CGTMSE finance through participating lenders.",
+    overviewDescription: "Sarathi FinConnect Advisory LLP helps manufacturers, traders, and service businesses assess their funding requirements, prepare loan proposals, and coordinate with banks and other lenders from application through disbursement.\n\nSME and MSME finance helps businesses cover operating expenses and invest in growth. A working capital facility can support recurring needs such as stock purchases and the gap between billing customers and collecting payments. A term loan can fund a specific investment such as machinery or factory expansion.",
     shortDescription: "Assistance with cash credit, overdraft, and term loans for working capital, machinery, and business expansion.",
     summary: "Funding for day-to-day operations, machinery, and business expansion.",
     highlights: [
@@ -688,6 +694,8 @@ const suppliedServiceContent = {
     rate: "",
     tenure: "",
     intro: "Buying a new or used car? Sarathi FinConnect helps you compare lender options, estimate your down payment and EMI, and prepare your car loan application.\n\nSarathi FinConnect Advisory LLP helps you find financing for your next car. We assist with comparing lender offers, preparing documents, and coordinating with the lender from application through disbursement.\n\nA car loan helps you finance the purchase of a new or eligible used car. You generally pay part of the price upfront and repay the financed amount in monthly instalments. The lender determines how much it can finance after reviewing your application and vehicle details.",
+    heroDescription: "Buying a new or used car? Compare lender options, estimate your down payment and EMI, and prepare your application with guidance on the process.",
+    overviewDescription: "Sarathi FinConnect Advisory LLP helps you find financing for your next car. We assist with comparing lender offers, preparing documents, and coordinating with the lender from application through disbursement.\n\nA car loan helps you finance the purchase of a new or eligible used car. You generally pay part of the price upfront and repay the financed amount in monthly instalments. The lender determines how much it can finance after reviewing your application and vehicle details.",
     shortDescription: "Buying a new or used car? Compare lender options, estimate your down payment and EMI, and prepare your car loan application.",
     summary: "Car financing for new and eligible used cars.",
     highlights: [
@@ -731,6 +739,8 @@ const suppliedServiceContent = {
     rate: "8.25% to 9%",
     tenure: "10 to 15 years",
     intro: "Term loan assistance through nationalised banks for captive and non-captive solar power projects.\n\nSarathi FinConnect Advisory LLP helps businesses and solar developers structure their funding requirements, prepare loan proposals, and coordinate with nationalised banks. We support projects that generate electricity for the business’s own use, as well as projects that sell power to distribution companies or private buyers.",
+    heroDescription: "Planning a captive or non-captive solar project? Get help structuring your term loan proposal and coordinating with nationalised banks.",
+    overviewDescription: "Solar project finance helps businesses and developers fund the setup of a solar power plant. Captive projects generate electricity for the business’s own use. Non-captive projects sell electricity to a distribution company (DISCOM) or a private buyer under a Power Purchase Agreement (PPA).\n\nSarathi FinConnect Advisory LLP helps businesses and solar developers structure their funding requirements, prepare loan proposals, and coordinate with nationalised banks. We support projects that generate electricity for the business’s own use, as well as projects that sell power to distribution companies or private buyers.",
     shortDescription: "Term loan assistance through nationalised banks for captive solar projects and projects selling power to DISCOMs or private buyers.",
     summary: "Term loan assistance for MW-scale captive and non-captive solar projects.",
     highlights: [
@@ -776,9 +786,32 @@ const suppliedServiceContent = {
   },
 };
 
+const heroDescriptions = {
+  "home-loan": "Planning to buy or build your dream home? Explore suitable home loan options with guidance on down payment, EMIs and the application process.",
+  "car-loan": "Compare financing options for a new or eligible used car, with guidance on your down payment, EMI, and lender checks.",
+  "business-loan": "Explore business financing for working capital or expansion, with options assessed against your business and its plans.",
+  "personal-loan": "Considering finance for a planned expense? Explore an unsecured borrowing option assessed against your income and existing commitments.",
+  "loan-against-property": "Explore mortgage-backed funding using an eligible property you own, subject to lender valuation and legal checks.",
+  "loan-against-securities": "Explore borrowing against eligible shares, mutual funds, or other approved securities while keeping lender terms in view.",
+  "gold-loan": "Explore short-term borrowing secured by eligible gold ornaments, subject to purity assessment and lender policy.",
+  "machinery-loan": "Planning to purchase or upgrade equipment? Explore finance for eligible new or pre-owned machinery used by your business.",
+  "commercial-vehicle-loan": "Explore financing for an eligible commercial vehicle, whether you are building a fleet or replacing a working asset.",
+  "home-loan-balance-transfer": "Considering a switch for your existing home loan? Compare a new lender’s offer with the total cost of transferring.",
+  "education-loan": "Planning higher education in India or abroad? Explore financing for tuition and other eligible study costs.",
+  "sme-msme-loan": "Explore working capital or term loan support for business operations, machinery, and expansion.",
+  "business-equipment-finance": "Explore finance for eligible tools, equipment, and commercial assets while considering your business’s operating needs.",
+  "working-capital-finance": "Explore cash-credit, overdraft, and invoice-finance options for managing inventory cycles and receivables.",
+  "solar-project-finance": "Explore term loan assistance for captive and non-captive solar projects.",
+};
+
 export const loanServices = serviceRecords.map((service) => ({
   ...service,
   ...(suppliedServiceContent[service.id] || {}),
+  heroDescription:
+    suppliedServiceContent[service.id]?.heroDescription ||
+    heroDescriptions[service.id],
+  overviewDescription:
+    suppliedServiceContent[service.id]?.overviewDescription || service.intro,
 }));
 
 // home loan -> https://unsplash.com/photos/two-men-shaking-hands-over-a-house-model-and-keys-69K2AGQc_Yw

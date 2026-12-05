@@ -48,7 +48,7 @@ export function getPageSeo(pathname, service) {
     return {
       title: `${service.name} | Sarathi FinConnect`,
       description: limitDescription(
-        `${service.intro || service.summary} Eligibility and final terms depend on the lender.`,
+        `${service.heroDescription || service.intro || service.summary} Eligibility and final terms depend on the lender.`,
       ),
       path: `/services/${service.id}`,
       schemaType: "WebPage",
@@ -102,7 +102,7 @@ function pageSchema({ title, description, path, schemaType }) {
 
 function serviceSchema(service, path) {
   const url = `${SEO_ORIGIN}${path}`;
-  const description = service.intro || service.summary;
+  const description = service.overviewDescription || service.intro || service.summary;
   return {
     "@context": "https://schema.org",
     "@type": "Service",

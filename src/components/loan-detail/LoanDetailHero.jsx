@@ -26,7 +26,7 @@ export default function LoanDetailHero({ service, onApply }) {
             Explore <span className="font-crimson font-semibold italic text-brand-gold">{service.name}</span> options with a clearer view.
           </h1>
           <p className="mb-0 mt-4 max-w-[58ch] text-[0.9375rem] leading-relaxed text-brand-navy/70 md:text-base">
-            {service.intro || service.summary}
+            {service.heroDescription || service.intro || service.summary}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <button type="button" data-analytics-event="service_apply_click" onClick={onApply} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand-navy px-6 text-[0.9375rem] font-semibold text-white transition hover:bg-brand-navy-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold">

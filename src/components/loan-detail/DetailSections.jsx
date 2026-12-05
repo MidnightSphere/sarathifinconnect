@@ -47,7 +47,7 @@ export function OverviewSection({ service }) {
           id="overview-heading"
         />
         <p className="mb-0 max-w-[65ch] whitespace-pre-line text-[0.9375rem] leading-relaxed text-brand-navy/70 md:text-base">
-          {service.intro || service.summary}
+          {service.overviewDescription || service.intro || service.summary}
         </p>
       </div>
       <aside
